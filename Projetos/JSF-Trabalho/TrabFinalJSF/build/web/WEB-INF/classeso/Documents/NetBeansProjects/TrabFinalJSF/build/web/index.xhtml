@@ -1,0 +1,61 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+    <h:head>
+        <title>Trabaio Final</title>
+    </h:head>
+    <h:body>
+        <h:form id="idForm">
+            Codigo:<h:inputText value="#{pessoa.codigo}"/><br/>
+            Nome:<h:inputText value="#{pessoa.nome}"/><br/>
+            Data de Nascimento:
+            <h:inputText value="#{pessoa.datanasc}" type="date">
+                <f:convertDateTime pattern="yyyy-MM-dd" />
+            </h:inputText>
+            Altura:<h:inputText value="#{pessoa.altura}"/><br/>
+            <h:commandButton value="Gravar" action="#{pessoaDAO.gravar(pessoa)}" />
+            <h:commandButton value="Alterar" action="#{pessoaDAO.alterar(pessoa)}" />
+            <h:commandButton value="Remover" action="#{pessoaDAO.remover(pessoa)}" />
+            <h:commandButton value="Listar" action="#{pessoaDAO.listar()}" />
+            <h:commandButton value="Listar" action="#{pessoaDAO.listarMais()}" />
+        </h:form>
+        
+        <h:form>
+            <h:dataTable value="#{pessoaDAO.lista}" var="g" border="1">
+                <h:column>
+                    <f:facet name="header">
+                        Código
+                    </f:facet>
+                    #{g.codigo}
+                </h:column>
+                <h:column>
+                    <f:facet name="header">
+                        Nome
+                    </f:facet>
+                    #{g.nome}
+                </h:column>
+                <h:column>
+                    <f:facet name="header">
+                        Data de Nascimento
+                    </f:facet>
+                    #{g.datanasc}
+                </h:column>
+                <h:column>
+                    <f:facet name="header">
+                        Altura
+                    </f:facet>
+                    #{g.altura}
+                </h:column>
+                <h:column>
+                    <f:facet name="header">
+                        Carregar
+                    </f:facet>
+                            <h:commandButton value="Carregar" action="#{pessoa.carregar(g)}" />
+                </h:column>
+            </h:dataTable>
+        </h:form>
+        
+    </h:body>
+</html>

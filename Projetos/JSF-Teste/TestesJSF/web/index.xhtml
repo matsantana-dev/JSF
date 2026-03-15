@@ -1,0 +1,62 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+    <h:head>
+        <title>Teste de JSF</title>
+    </h:head>
+    <h:body onload="#{clienteDAO.listar()}">
+        <a href="dados.xhtml"><h1>Dados</h1></a> 
+        <a href="aula1.xhtml"><h1>Aula 1</h1></a> <br/> 
+        <h:form>
+            Código:<h:inputText value="#{cliente.codigo}"/> <br/>
+            Nome:<h:inputText value="#{cliente.nome}"/> <br/>
+            Idade:<h:inputText value="#{cliente.idade}"/>
+
+            <h:commandButton value="Gravar" action="#{clienteDAO.gravar(cliente)}"/>
+            <h:commandButton value="Listar" action="#{clienteDAO.listar()}"/>
+            <h:commandButton value="Alterar" action="#{clienteDAO.alterar(cliente)}"/>
+        </h:form>
+        <div id="dados" align="center">
+            <h:form>
+                <h:dataTable value="#{clienteDAO.lista}" var="p" border="1">
+
+                    <h:column>
+                        <f:facet name="header">
+                            Código
+                        </f:facet>
+                        #{p.codigo}
+                    </h:column>
+
+                    <h:column>
+                        <f:facet name="header">
+                            Nome
+                        </f:facet>
+                        #{p.nome}
+                    </h:column>
+
+                    <h:column>
+                        <f:facet name="header">
+                            Idade
+                        </f:facet>
+                        #{p.idade}
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">
+                            Excluir
+                        </f:facet>
+                        <h:commandLink value="Delete" action="#{clienteDAO.remover(p)}"   />
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">
+                            Atualizar
+                        </f:facet>
+                        <h:commandButton value="Carregar" action="#{cliente.carregar(p)}"   />	            
+                    </h:column>
+                </h:dataTable>
+            </h:form>
+        </div>
+
+    </h:body>
+</html>

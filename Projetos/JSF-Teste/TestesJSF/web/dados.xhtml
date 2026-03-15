@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+    <h:head>
+        <title>Teste de JSF</title>
+    </h:head>
+    <h:body>
+        <h1 align="center"> Exemplo JSF</h1>
+        <!-- < f:view> -->
+            Nome:#{testeBean.nome}
+            Valor:#{testeBean.numero}
+            <h:form id="formulario">
+                <h:inputText value="#{testeBean.nome}"/>
+                <h:inputText value="#{testeBean.numero}">
+                    <f:validateDoubleRange minimum="-1000" maximum="1000"/> 
+                </h:inputText>
+                <h:commandButton value="Altera"/>
+                <h:commandButton value="Incrementa" action="#{testeBean.incrementaNumero}"/>
+                <h:messages/>
+                <br/>
+                <a href="index.xhtml"><h1>Index</h1></a> 
+            </h:form> 
+       <!--  </f:view> -->
+    </h:body>
+</html>
+

@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+    <h:head>
+        <title>Teste de JSF</title>
+    </h:head>
+    <h:body>
+        <h:form>
+            Nome: <h:inputText value="#{pessoa.nome}" size="50"/> <br/>
+            Idade: <h:inputText value="#{pessoa.idade}"  required="true"
+                                requiredMessage="Campo idade é obrigatório" 
+                                validatorMessage="O campo idade deve estar entre [0,200]">
+                <f:validateDoubleRange minimum="0" maximum="200"/> 
+            </h:inputText>
+            <br/>
+            <h:commandButton value="Gravar" />
+            <h:commandButton value="Calcular" action="#{pessoa.calcular()}" />
+
+            <h:commandButton value="Mostrar" action="mostrar" /> <br/>
+            Estimativa: <h:inputText value="#{pessoa.estimativa}" /> <br/><br/><br/>
+
+            <h:commandButton value="Muda o nome através de CDI" action="#{processa.mudaPessoa()}" />
+            <h:commandButton value="Muda o nome através sem CDI" action="#{processa.mudaPessoa(pessoa)}" />
+        </h:form>
+
+
+
+        <a href="aula1Mostra.xhtml" >Mostrar</a>
+        <br/>
+        <a href="index.xhtml"><h1>Index</h1></a> 
+    </h:body>
+</html>
+

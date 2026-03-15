@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+    <h:head>
+        <title>Teste de JSF</title>
+    </h:head>
+    <h:body>
+        <h1> #{pessoa.nome} possui #{pessoa.idade} anos e viverá até #{pessoa.estimativa}</h1>
+        
+        <br/>
+     
+        <h:form>
+            <h:commandButton value="Mostrar_Voltar" action="mostrar" /> <br/>
+
+        </h:form>
+              <br/>
+                <a href="index.xhtml"><h1>Index</h1></a> 
+    </h:body>
+</html>
+
